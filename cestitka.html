@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pivnica Hrast · Novogodišnja čestitka 2027</title>
+<meta name="description" content="Novogodišnja čestitka Pivnice Hrast iz Beograda. Gde hrabrost sretne zanat, srećna&nbsp;2027!">
+<meta property="og:title" content="Pivnica Hrast · Srećna 2027!">
+<meta property="og:description" content="Gde hrabrost sretne zanat, srećna&nbsp;2027!">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/cestitka.css">
+</head>
+<body>
+
+<!-- SVG definicije: grb, pečat, krigle -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="waxG" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#9A3336"/>
+      <stop offset=".45" stop-color="#7C1F22"/>
+      <stop offset=".85" stop-color="#561416"/>
+      <stop offset="1" stop-color="#3E0E10"/>
+    </radialGradient>
+    <linearGradient id="brassG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8D29A"/>
+      <stop offset=".5" stop-color="#C2A05A"/>
+      <stop offset="1" stop-color="#8E6E33"/>
+    </linearGradient>
+    <g id="hop" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 -22c-5 6-5 12 0 18 5-6 5-12 0-18z"/>
+      <path d="M-6 -15c-6 3-7 9-4 15 5-2 7-8 4-15z"/>
+      <path d="M6 -15c6 3 7 9 4 15-5-2-7-8-4-15z"/>
+      <path d="M-9 -5c-6 3-7 9-4 15 5-2 7-8 4-15z"/>
+      <path d="M9 -5c6 3 7 9 4 15-5-2 7-8 4-15z"/>
+      <path d="M-5 6c-5 3-6 9-3 14 4-2 6-8 3-14z"/>
+      <path d="M5 6c5 3 6 9 3 14-4-2-6-8-3-14z"/>
+      <path d="M0 -4c-4 4-4 12 0 20 4-8 4-16 0-20z"/>
+    </g>
+    <g id="barley" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+      <path d="M0 0C-6 -10-8 -30-4 -58"/>
+      <path d="M-5 -12c-5-2-8-7-7-12 4 1 7 6 7 12zM-6 -22c-5-2-8-7-7-12 4 1 7 6 7 12zM-6 -32c-5-2-7-7-6-12 4 1 6 6 6 12zM-6 -42c-4-2-6-6-5-11 3 1 5 6 5 11z"/>
+      <path d="M-3 -14c4-3 6-8 5-13-4 2-6 7-5 13zM-4 -24c4-3 6-8 5-13-4 2-6 7-5 13zM-5 -34c4-3 5-8 4-13-3 2-5 7-4 13zM-5 -44c3-3 4-7 3-11-3 2-4 6-3 11z"/>
+      <path d="M-4 -58l-1-9M-2 -55l3-8M-6 -56l-4-7"/>
+    </g>
+  </defs>
+</svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="stage" id="stage">
+  <p class="top-brand">Pivnica Hrast <span>·</span> Beograd</p>
+
+  <div class="scene" id="scene">
+    <!-- ZATVORENA POZIVNICA -->
+    <button class="invite" id="invite" type="button" aria-label="Otvorite novogodišnju pozivnicu" aria-controls="card">
+      <span class="invite-face">
+        <span class="frame-line"></span>
+        <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+        <span class="inv-kicker">Pozivnica</span>
+        <svg class="inv-crest" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width=".5"/>
+          <g transform="translate(60 56) scale(.95)" color="currentColor"><use href="#hop"/></g>
+          <g transform="translate(34 92) rotate(-18) scale(.8)" color="currentColor"><use href="#barley"/></g>
+          <g transform="translate(86 92) rotate(18) scale(-.8 .8)" color="currentColor"><use href="#barley"/></g>
+        </svg>
+        <span class="inv-name">Pivnica Hrast</span>
+        <span class="inv-sub">Gde hrabrost sretne zanat</span>
+        <span class="inv-year">MMXXVII</span>
+        <span class="hint" id="hint">Dodirnite pečat da otvorite</span>
+      </span>
+      <span class="seal" id="seal" aria-hidden="true">
+        <svg viewBox="0 0 140 140">
+          <path class="wax-edge" d="M70 8c8 0 12 5 19 4 7-1 12 4 17 8 6 4 12 6 14 13 2 7-1 12 1 19 2 7 6 12 4 19-2 7-7 10-10 16-3 6-3 12-9 16-6 4-12 2-19 4-7 2-11 6-18 5-7-1-11-6-18-7-7-1-13 1-18-4-5-5-4-11-7-17-3-6-8-9-9-16-1-7 3-12 4-19 1-7-2-12 1-18 3-6 9-7 14-12 5-4 9-9 16-9 7 0 11-2 18-2z" fill="url(#waxG)"/>
+          <circle cx="70" cy="70" r="46" fill="none" stroke="rgba(40,6,8,.55)" stroke-width="2"/>
+          <circle cx="70" cy="70" r="43" fill="none" stroke="rgba(220,150,140,.28)" stroke-width="1"/>
+          <g transform="translate(70 60) scale(.62)" color="#E3C98A"><use href="#hop"/></g>
+          <text x="70" y="98" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="22" font-weight="600" fill="#E3C98A" letter-spacing="2">2027</text>
+          <path class="crack" d="M70 20l-4 14 7 9-8 11 6 10-5 12 5 11-4 14 3 12" fill="none" stroke="rgba(30,4,6,.0)" stroke-width="1.6"/>
+        </svg>
+        <span class="seal-half seal-l"><svg viewBox="0 0 140 140"><path d="M70 8c8 0 12 5 19 4 7-1 12 4 17 8 6 4 12 6 14 13 2 7-1 12 1 19 2 7 6 12 4 19-2 7-7 10-10 16-3 6-3 12-9 16-6 4-12 2-19 4-7 2-11 6-18 5-7-1-11-6-18-7-7-1-13 1-18-4-5-5-4-11-7-17-3-6-8-9-9-16-1-7 3-12 4-19 1-7-2-12 1-18 3-6 9-7 14-12 5-4 9-9 16-9 7 0 11-2 18-2z" fill="url(#waxG)"/></svg></span>
+        <span class="seal-half seal-r"><svg viewBox="0 0 140 140"><path d="M70 8c8 0 12 5 19 4 7-1 12 4 17 8 6 4 12 6 14 13 2 7-1 12 1 19 2 7 6 12 4 19-2 7-7 10-10 16-3 6-3 12-9 16-6 4-12 2-19 4-7 2-11 6-18 5-7-1-11-6-18-7-7-1-13 1-18-4-5-5-4-11-7-17-3-6-8-9-9-16-1-7 3-12 4-19 1-7-2-12 1-18 3-6 9-7 14-12 5-4 9-9 16-9 7 0 11-2 18-2z" fill="url(#waxG)"/></svg></span>
+      </span>
+    </button>
+
+    <!-- OTVORENA ČESTITKA -->
+    <article class="card" id="card" aria-hidden="true" aria-labelledby="cardTitle">
+      <div class="card-in">
+        <span class="frame-line"></span>
+        <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+
+        <div class="toast-stage" aria-hidden="true">
+          <svg class="mug mug-l" viewBox="0 0 80 110">
+            <path d="M58 30c14-2 20 8 18 20-2 10-10 15-18 14" fill="none" stroke="url(#brassG)" stroke-width="4.5"/>
+            <path d="M12 22h46l-4 80H16z" fill="rgba(214,160,70,.22)" stroke="url(#brassG)" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M15 36h40l-3 64H18z" fill="#C98A2E" opacity=".85"/>
+            <path d="M11 16c0-8 10-10 14-5 4-7 16-7 19 0 6-5 16-1 15 6 0 4-3 6-6 6H17c-4 0-6-3-6-7z" fill="#F6EBD3" stroke="#E3D2AE" stroke-width="1"/>
+            <path d="M24 44v46" stroke="rgba(255,240,200,.55)" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="34" cy="58" r="1.6" fill="#FBE7B0"/><circle cx="42" cy="74" r="1.3" fill="#FBE7B0"/><circle cx="30" cy="82" r="1.2" fill="#FBE7B0"/>
+          </svg>
+          <svg class="mug mug-r" viewBox="0 0 80 110">
+            <path d="M22 30c-14-2-20 8-18 20 2 10 10 15 18 14" fill="none" stroke="url(#brassG)" stroke-width="4.5"/>
+            <path d="M22 22h46l-4 80H26z" fill="rgba(214,160,70,.22)" stroke="url(#brassG)" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M25 36h40l-3 64H28z" fill="#C98A2E" opacity=".85"/>
+            <path d="M21 16c0-8 10-10 14-5 4-7 16-7 19 0 6-5 16-1 15 6 0 4-3 6-6 6H27c-4 0-6-3-6-7z" fill="#F6EBD3" stroke="#E3D2AE" stroke-width="1"/>
+            <path d="M56 44v46" stroke="rgba(255,240,200,.55)" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="46" cy="58" r="1.6" fill="#FBE7B0"/><circle cx="38" cy="74" r="1.3" fill="#FBE7B0"/><circle cx="50" cy="82" r="1.2" fill="#FBE7B0"/>
+          </svg>
+          <svg class="clink" viewBox="0 0 60 60">
+            <g stroke="#F3DFA4" stroke-width="1.6" stroke-linecap="round">
+              <path d="M30 6v12M30 42v12M6 30h12M42 30h12M13 13l8 8M39 39l8 8M47 13l-8 8M21 39l-8 8"/>
+            </g>
+          </svg>
+        </div>
+
+        <p class="card-kicker">Novogodišnja čestitka</p>
+        <h1 id="cardTitle">Srećna <em>2027!</em></h1>
+        <p class="card-from">Pivnica Hrast <span>·</span> Kralja Petra 14, Beograd</p>
+
+        <div class="ornament" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 30" color="currentColor"><g transform="translate(12 17) scale(.42)"><use href="#hop"/></g></svg>
+          <span></span>
+        </div>
+
+        <p class="card-text">Poštovani gosti, hvala vam što ste i ove godine delili sa nama dobre večeri, živu muziku i čaše podignute za prave trenutke.</p>
+        <p class="card-text">Neka vam 2027. bude smela i radosna, ispunjena dobrim društvom, zanatskim pivom i večerima koje se dugo pamte.</p>
+        <p class="card-motto">Gde hrabrost sretne zanat, srećna&nbsp;2027!</p>
+        <p class="card-sign">Sa poštovanjem,<br><span>Pivnica Hrast</span></p>
+
+        <button class="btn btn-gold toast-btn" id="toastBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l-1 14H5zM13 5h7l-1 14h-5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.5 3l1-1.5M12.5 3.5L14 2.5"/></svg>
+          Nazdravi ponovo
+        </button>
+
+        <nav class="card-links" aria-label="Linkovi">
+          <a href="./">Nazad na sajt</a>
+          <a href="tel:+381600000000">060 000 00 00</a>
+          <a href="https://www.instagram.com/pivnicahrast/" target="_blank" rel="noopener">@pivnicahrast</a>
+        </nav>
+      </div>
+    </article>
+  </div>
+
+  <footer class="c-footer">Izrada čestitke: <span>@webglowstudioana</span></footer>
+</main>
+
+<script src="assets/cestitka.js"></script>
+</body>
+</html>
